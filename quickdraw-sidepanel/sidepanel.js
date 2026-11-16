@@ -9,10 +9,10 @@
   const MAX_AI_OUTPUT_IMAGES = Number(globalThis.QuickdrawAI?.MAX_INPUT_IMAGES || 4);
   const DEFAULT_ZOOM = .5;
   const SHAPE_PRESETS = Object.freeze({
-    blue:{type:'ellipse',color:'#85b8fa'},
-    purple:{type:'ellipse',color:'#aa96f5'},
-    pink:{type:'ellipse',color:'#e89beb'},
-    orange:{type:'ellipse',color:'#ffb47f'},
+    blue:{type:'rect',color:'#85b8fa'},
+    purple:{type:'rect',color:'#aa96f5'},
+    pink:{type:'rect',color:'#e89beb'},
+    orange:{type:'rect',color:'#ffb47f'},
     'solid-rect':{type:'rect',color:'#2B2B2B',fillOpacity:1,stroke:'none'}
   });
   const COLOR_PALETTES = [

@@ -32,7 +32,7 @@ try:
             context.add_init_script("""() => {
               window.chrome = {
                 runtime:{id:'shape-smoke',getURL:p=>location.origin+'/'+p,
-                         onMessage:{addListener(){}},getManifest:()=>({version:'3.9.11'})},
+                         onMessage:{addListener(){}},getManifest:()=>({version:'3.9.12'})},
                 windows:{getCurrent:async()=>({id:1})},
                 permissions:{contains:async()=>false},
                 tabs:{query:async()=>[],get:async()=>({}),create:async()=>({id:1})},
@@ -80,6 +80,11 @@ try:
             assert page.locator('.stroke-option.active').get_attribute('data-stroke') == 'solid'
             assert page.locator('[data-shape="rect"] svg rect').get_attribute("fill") is None
             assert page.locator('[data-shape-preset="solid-rect"] svg rect').get_attribute("stroke") == "none"
+            for name in ("blue", "purple", "pink", "orange"):
+                icon = page.locator(f'[data-shape-preset="{name}"]')
+                assert icon.locator("svg rect").count() == 1, name
+                assert icon.locator("svg circle").count() == 0, name
+                assert icon.locator("svg rect").get_attribute("fill-opacity") == ".24", name
             select_option('[data-shape="rect"]')
             drag(60, 80, 105, 75)
             default_rect = page.evaluate("""() => {
@@ -142,10 +147,10 @@ try:
             assert abs(largest["r"] - largest["min"]) < 1e-9, largest
             assert f'rx="{largest["r"]:g}"' in largest["svg"], largest
 
-            # Four translucent circles and one opaque, borderless black rectangle.
+            # Four translucent rectangles and one opaque, borderless black rectangle.
             for index, (name, shape, color) in enumerate([
-                ("blue","ellipse","#85b8fa"),("purple","ellipse","#aa96f5"),
-                ("pink","ellipse","#e89beb"),("orange","ellipse","#ffb47f"),
+                ("blue","rect","#85b8fa"),("purple","rect","#aa96f5"),
+                ("pink","rect","#e89beb"),("orange","rect","#ffb47f"),
                 ("solid-rect","rect","#2B2B2B")
             ]):
                 select_option(f'[data-shape-preset="{name}"]')
@@ -167,7 +172,7 @@ try:
 
             # PNG must preserve translucent pixels and fully opaque boundaries.
             pixel = page.evaluate("""async () => {
-              const b=quickdraw,e=b.elements.find(x=>x.type==='ellipse'&&x.fillOpacity===.24);
+              const b=quickdraw,e=b.elements.find(x=>x.type==='rect'&&x.fillOpacity===.24);
               const blob=await b.createPNGBlob(true,[e],0);
               const image=await createImageBitmap(blob);
               const c=document.createElement('canvas');c.width=image.width;c.height=image.height;
