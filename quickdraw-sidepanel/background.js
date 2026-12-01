@@ -1,6 +1,17 @@
 'use strict';
 
-importScripts('core-utils.js', 'storage.js', 'ai-image-utils.js', 'ai-protocol.js', 'ai-task-store.js', 'ai-gpt-provider.js', 'ai-doubao-provider.js', 'ai-grok-provider.js', 'ai-gemini-provider.js', 'ai-router.js');
+importScripts(
+  'src/core/core-utils.js',
+  'src/core/storage.js',
+  'src/ai/ai-image-utils.js',
+  'src/ai/ai-protocol.js',
+  'src/ai/ai-task-store.js',
+  'src/ai/providers/ai-gpt-provider.js',
+  'src/ai/providers/ai-doubao-provider.js',
+  'src/ai/providers/ai-grok-provider.js',
+  'src/ai/providers/ai-gemini-provider.js',
+  'src/ai/ai-router.js'
+);
 
 const assetStore = new QuickdrawStorage();
 const aiRouter = globalThis.QuickdrawAIRouter ? new QuickdrawAIRouter({ assetStore }) : null;
@@ -38,10 +49,16 @@ async function ensureImageOrigin(url) {
   return chrome.permissions.request({ origins: [origin] });
 }
 
-async function deliver(windowId, payload) {
+async function deliver(windowId, payload, options = {}) {
   const key = `quickdraw_pending_capture:${windowId ?? 'default'}`;
   await chrome.storage.session.set({ [key]: { ...payload, id: crypto.randomUUID(), createdAt: Date.now() } });
-  if (windowId != null) await chrome.sidePanel.open({ windowId });
+  if (windowId != null) {
+    try {
+      await chrome.sidePanel.open({ windowId });
+    } catch (error) {
+      if (options.strictOpen) throw error;
+    }
+  }
 }
 
 // Return a locally composited image to Quickdraw. This does not invoke any remote AI service.
@@ -53,7 +70,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (!record?.blob || !String(record.type || '').startsWith('image/')) throw new Error('图片资源不存在。');
     const windowId = Number.isInteger(message.windowId) && message.windowId >= 0 ? message.windowId : (sender.tab?.windowId ?? null);
     try {
-      await deliver(windowId, { kind:'asset', assetId:message.assetId, sourceUrl:'quickdraw-visual-edit' });
+      await deliver(windowId, { kind:'asset', assetId:message.assetId, sourceUrl:'quickdraw-visual-edit' }, { strictOpen: true });
       return { ok:true };
     } catch (error) {
       // Some browsers require a direct gesture to reopen the side panel. The
@@ -69,6 +86,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   const windowId = tab?.windowId;
+  // Trigger sidePanel.open synchronously inside the user gesture before any await.
+  if (windowId != null && chrome.sidePanel?.open) {
+    try { chrome.sidePanel.open({ windowId }).catch?.(() => {}); } catch {}
+  }
   try {
     if (info.menuItemId === MENU_IMAGE && info.srcUrl) {
       const granted = await ensureImageOrigin(info.srcUrl);

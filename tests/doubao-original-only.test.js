@@ -21,7 +21,7 @@ try {
   globalThis.chrome = { runtime: { id: 'fixture', onMessage: { addListener() {} } } };
   globalThis.document = { querySelectorAll() { return []; } };
 
-  const api = require('../quickdraw-sidepanel/doubao-content.js');
+  const api = require('../quickdraw-sidepanel/src/ai/content/doubao-content.js');
 
   const source = '/tos-cn-i-a9rns2rl98/rc_gen_image/0f4d2a1234567890abcdef1234567890.jpeg';
   const thumb = `https://p3-flow-imagex-sign.byteimg.com${source}~tplv-a9rns2rl98-cthumb_lwm3:0:0.jpeg`;

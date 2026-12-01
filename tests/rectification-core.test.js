@@ -5,14 +5,14 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
-const QDGroups=require('../quickdraw-sidepanel/group-utils.js');
-const source=fs.readFileSync(path.join(__dirname,'../quickdraw-sidepanel/sidepanel.js'),'utf8');
+const QDGroups=require('../quickdraw-sidepanel/src/core/group-utils.js');
+const source=fs.readFileSync(path.join(__dirname,'../quickdraw-sidepanel/src/canvas/sidepanel.js'),'utf8');
 const pick=(start,end)=>{
   const a=source.indexOf(start),b=source.indexOf(end,a+start.length);
   assert.ok(a>=0&&b>a,'missing Quickdraw method: '+start);
   return source.slice(a,b).trim();
 };
-const context={console,Math,Set,Map,Promise,Number,Blob,newId:()=>'test',QDVector:{matrix:()=>[1,0,0,1,0,0]},QDCore:require('../quickdraw-sidepanel/core-utils.js')};
+const context={console,Math,Set,Map,Promise,Number,Blob,newId:()=>'test',QDVector:{matrix:()=>[1,0,0,1,0,0]},QDCore:require('../quickdraw-sidepanel/src/core/core-utils.js')};
 context.globalThis={QDGroups,QDCore:context.QDCore};
 const methods=vm.runInNewContext('({'+[
   pick('    groupSelected() {','    ungroupSelected() {'),
@@ -90,11 +90,33 @@ test('高清导出以原始图像像素密度为基准，而不固定为 2 倍',
   assert.deepEqual(exported,[3000,2000]);
 });
 
-test('局部蒙版合成拒绝比例错误的 AI 结果，避免把整图错误覆盖回画板',async()=>{
+test('局部蒙版合成对中等比例偏差自动居中对齐裁切合成，仅拒绝极端畸变',async()=>{
   const board=makeBoard([],[]);
-  board.store={getAsset:async id=>({blob:{kind:id}})};
+  let savedMeta=null;
+  board.store={getAsset:async id=>({blob:{kind:id}}),putAsset:async(_blob,meta)=>{savedMeta=meta;return 'composited_asset';}};
+  const drawCalls=[];
+  context.document={createElement(type){
+    assert.equal(type,'canvas');
+    const canvas={width:0,height:0};
+    canvas.getContext=()=>({
+      globalCompositeOperation:'source-over',
+      drawImage(...args){drawCalls.push(args.slice(1));},
+      getImageData:(_x,_y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
+      putImageData(){}
+    });
+    canvas.toBlob=cb=>cb(new Blob(['png'],{type:'image/png'}));
+    return canvas;
+  }};
   context.createImageBitmap=async blob=>({
     width:blob.kind==='result'?300:200,height:100,close(){}
   });
-  await assert.rejects(board.compositeVisualMaskAsset('original','mask',{assetId:'result'}),/生成图比例与原图不匹配/);
+  const out=await board.compositeVisualMaskAsset('original','mask',{assetId:'result'});
+  assert.equal(out.assetId,'composited_asset');
+  assert.equal(out.alignedCrop,true);
+  assert.equal(savedMeta.visualEditorComposite,true);
+  assert.deepEqual(drawCalls[1],[50,0,200,100,0,0,200,100]);
+  context.createImageBitmap=async blob=>({
+    width:blob.kind==='result'?1200:200,height:100,close(){}
+  });
+  await assert.rejects(board.compositeVisualMaskAsset('original','mask',{assetId:'result'}),/生成图比例与原图相差过大/);
 });

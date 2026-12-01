@@ -79,7 +79,7 @@ const saved = {
     }
   };
 
-  require('../quickdraw-sidepanel/ai-doubao-provider.js');
+  require('../quickdraw-sidepanel/src/ai/providers/ai-doubao-provider.js');
   const Provider = globalThis.QuickdrawDoubaoProvider;
   assert.ok(Provider, 'Doubao provider should load');
 

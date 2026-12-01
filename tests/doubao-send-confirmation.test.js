@@ -71,7 +71,7 @@ try {
       return [];
     }
   };
-  const api = require('../quickdraw-sidepanel/doubao-content.js');
+  const api = require('../quickdraw-sidepanel/src/ai/content/doubao-content.js');
   const baseline = api.userMessages(prompt);
   assert.equal(baseline.length, 1, 'baseline should discover an existing hashed-class user bubble');
   assert.equal(baseline[0].element, oldBubble);

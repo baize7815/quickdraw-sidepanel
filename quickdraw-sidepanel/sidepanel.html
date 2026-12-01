@@ -219,8 +219,9 @@
       </div>
       <div class="style-card mind-inline-card" id="mind-style-card" hidden aria-label="思维导图连线样式">
         <div class="style-row mind-style-row" id="mind-style-control">
-          <button class="style-option mind-style-option" data-mind-style="orthogonal" title="直角连接" aria-label="直角连接"><span aria-hidden="true">□</span></button>
-          <button class="style-option mind-style-option active" data-mind-style="rounded" title="圆角连接" aria-label="圆角连接"><span aria-hidden="true">▢</span></button>
+          <button class="style-option mind-style-option" data-mind-style="orthogonal" title="直角折线连接" aria-label="直角折线连接"><span aria-hidden="true">□</span></button>
+          <button class="style-option mind-style-option active" data-mind-style="rounded" title="圆角贝塞尔连接" aria-label="圆角贝塞尔连接"><span aria-hidden="true">▢</span></button>
+          <button class="style-option mind-style-option" data-mind-style="curved" title="自然弧形关系线" aria-label="自然弧形关系线"><span aria-hidden="true">↷</span></button>
         </div>
       </div>
     </div>
@@ -245,6 +246,8 @@
       <button class="menu-item" id="btn-export-sel-jpg"><span>导出所选为 JPG</span><kbd>Ctrl/⌘ E</kbd></button>
       <button class="menu-item" id="btn-export-sel-png"><span>导出所选为 PNG</span></button>
       <button class="menu-item" id="btn-export-sel-svg"><span>导出所选为 SVG</span></button>
+      <button class="menu-item" id="btn-export-sel-pptx"><span>导出所选为 PPTX</span><span class="menu-value">可编辑对象</span></button>
+      <button class="menu-item" id="btn-export-pptx"><span>导出画板为 PPTX</span><span class="menu-value">16:9 演示稿</span></button>
       <button class="menu-item" id="btn-export-directory"><span>默认导出路径</span><span class="menu-value" id="export-directory-label">浏览器默认</span></button>
       <div class="menu-divider"></div>
       <button class="menu-item" id="btn-export-project"><span>导出 Quickdraw 项目</span></button>
@@ -386,21 +389,23 @@
       </div>
     </div>
   </div>
-  <script src="core-utils.js"></script>
-  <script src="document-model.js"></script>
-  <script src="group-utils.js"></script>
-  <script src="vector-utils.js"></script>
-  <script src="svg-import.js"></script>
-  <script src="editing-tools.js"></script>
-  <script src="storage.js"></script>
-  <script src="zip-utils.js"></script>
-  <script src="koukoutu-client.js"></script>
-  <script src="ai-image-utils.js"></script>
-  <script src="ai-image-presets.js"></script>
-  <script src="ai-protocol.js"></script>
-  <script src="ai-task-store.js"></script>
-  <script src="update-checker.js"></script>
-  <script src="ai-visual-transfer.js"></script>
-  <script src="sidepanel.js"></script>
+  <script src="src/core/core-utils.js"></script>
+  <script src="src/core/document-model.js"></script>
+  <script src="src/core/group-utils.js"></script>
+  <script src="src/core/vector-utils.js"></script>
+  <script src="src/canvas/svg-import.js"></script>
+  <script src="src/canvas/editing-tools.js"></script>
+  <script src="src/canvas/mindmap-xmind.js"></script>
+  <script src="src/core/storage.js"></script>
+  <script src="src/core/zip-utils.js"></script>
+  <script src="src/services/koukoutu-client.js"></script>
+  <script src="src/ai/ai-image-utils.js"></script>
+  <script src="src/ai/ai-image-presets.js"></script>
+  <script src="src/ai/ai-protocol.js"></script>
+  <script src="src/ai/ai-task-store.js"></script>
+  <script src="src/services/update-checker.js"></script>
+  <script src="src/ai/visual/ai-visual-transfer.js"></script>
+  <script src="src/canvas/pptx-export.js"></script>
+  <script src="src/canvas/sidepanel.js"></script>
 </body>
 </html>

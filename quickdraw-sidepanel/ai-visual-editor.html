@@ -20,7 +20,7 @@
  <button type="button" id="generate-prompt" hidden>生成 / 更新提示词</button><textarea id="prompt-output" hidden readonly aria-hidden="true"></textarea>
  <button type="button" id="copy-prompt" hidden>复制提示词</button></div>
  <div class="panel" id="visual-send-panel"><h2>发送图片编辑任务</h2><select id="visual-provider" aria-label="图片服务"><option value="gpt">GPT</option><option value="doubao">豆包</option><option value="grok">Grok</option><option value="gemini">Gemini</option></select>
- <div id="gemini-options" hidden><label class="check"><input type="checkbox" id="gemini-reuse-session"> 继续上次由 Quickdraw 创建的 Gemini 会话（如可用）</label><label for="gemini-ratio">期望生成图片比例</label><select id="gemini-ratio"><option value="auto">跟随主图</option><option value="1:1">1:1 方形</option><option value="16:9">16:9 横幅</option><option value="9:16">9:16 竖幅</option><option value="4:3">4:3 横图</option><option value="3:4">3:4 竖图</option></select></div>
+ <div id="gemini-options" hidden><label class="check"><input type="checkbox" id="gemini-reuse-session"> 继续上次由 Quickdraw 创建的 Gemini 会话（如可用）</label><label for="gemini-ratio">期望生成图片比例</label><select id="gemini-ratio"><option value="auto">跟随主图</option><option value="1:1">1:1 方形</option><option value="4:3">4:3 横图</option><option value="3:4">3:4 竖图</option><option value="3:2">3:2 相机横图</option><option value="2:3">2:3 相机竖图</option><option value="5:4">5:4 横图</option><option value="4:5">4:5 竖图</option><option value="16:9">16:9 横幅</option><option value="9:16">9:16 竖幅</option><option value="21:9">21:9 超宽幅</option></select></div>
  <button id="visual-send" type="button" class="primary">发送图片与提示词</button></div>
  <div class="panel" id="visual-export-panel"><h2>备用：素材导出</h2><p class="hint">顺序：图 1 原图，图 2 标注图，图 3 参考图（仅融合）。灰度蒙版单独导出。请核对发送前的附件顺序。</p>
  <div class="export-buttons"><button type="button" id="export-package" class="primary">导出完整编辑包</button><button type="button" id="export-guide">导出标注图</button><button type="button" id="export-mask">导出灰度蒙版</button></div></div>
@@ -30,5 +30,5 @@
  <p id="status" role="status" aria-live="polite">准备就绪</p>
 </aside>
 </main>
-<script src="core-utils.js"></script><script src="storage.js"></script><script src="ai-visual-core.js"></script><script src="ai-protocol.js"></script><script src="ai-visual-mentions.js"></script><script src="ai-visual-editor.js"></script>
+<script src="src/core/core-utils.js"></script><script src="src/core/storage.js"></script><script src="src/ai/visual/ai-visual-core.js"></script><script src="src/ai/ai-protocol.js"></script><script src="src/ai/visual/ai-visual-mentions.js"></script><script src="src/ai/visual/ai-visual-editor.js"></script>
 </body></html>

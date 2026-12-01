@@ -61,7 +61,7 @@ Quickdraw is not Figma and not Photoshop. It finishes the job of “note it, dra
 
 ## Install
 
-**Latest release: [v3.9.6](https://github.com/baize7815/quickdraw-sidepanel/releases/tag/v3.9.6)** — adds in-sidepanel AI visual editing with masks, numbered coordinate anchors, reference-image mentions and Gemini web-chat support; improves image capture and keeps Gemini tabs open. [Download the extension ZIP](https://github.com/baize7815/quickdraw-sidepanel/releases/download/v3.9.6/quickdraw-sidepanel-v3.9.6.zip), extract it, and load the folder containing `manifest.json` using the steps below.
+**Latest release: [v3.9.13](https://github.com/baize7815/quickdraw-sidepanel/releases/tag/v3.9.13)** — adds editable XMind-style mind maps and native editable PPTX export, unified scaling and layer interactions, improved AI visual editing and high-resolution export, and a reorganized module tree. [Download the extension ZIP](https://github.com/baize7815/quickdraw-sidepanel/releases/download/v3.9.13/quickdraw-sidepanel-v3.9.13.zip), extract it, and load the folder containing `manifest.json` using the steps below.
 
 Use **Check for updates** in the More menu to check GitHub manually; there are no periodic checks. Updating an unpacked extension requires extracting the new ZIP over the original folder and clicking Reload in the extension manager. Export a project backup first; do not uninstall the extension.
 
@@ -283,15 +283,8 @@ The extension runs from source. Code is split across the board, image tools, sto
 quickdraw-sidepanel/     loadable extension root
   manifest.json          entry and permissions
   sidepanel.html / .css  board UI
-  sidepanel.js           canvas, interaction, files, export
-  editing-tools.js       pen, transform, image operations
-  vector-utils.js        path and geometry
-  storage.js             local assets, history, IndexedDB
-  background.js          side panel, page capture, background entry
-  ai-protocol.js         provider capabilities, tasks, Mermaid validation
-  ai-router.js           AI routing, recovery, result import
-  ai-*-provider.js       provider adapters
-  *-content.js           provider page scripts
+  background.js          service worker and page capture
+  src/                   core, canvas, services and AI modules
   opencv-sandbox.*       local OpenCV sandbox
 tests/                   unit and lifecycle regression
 docs/                    screenshots, diagrams, importable demos
@@ -305,17 +298,17 @@ README.zh-CN.md          Chinese documentation
 Core logic uses the Node.js built-in test runner:
 
 ```sh
-node --test tests/core.test.js tests/vector.test.js
+node --test tests/*.test.js
 ```
 
-Browser tests also need a `playwright` package resolvable by Node.js, plus a supported Chrome / Chromium. That is a **development** dependency, not an install requirement for the extension.
+Browser smoke tests require Python Playwright and local Chrome, not extension runtime dependencies.
 
 ```sh
-node --test tests/browser.test.js
-node --test tests/extension.test.js
+python tests/smoke/shape-presets-ui-smoke.py
+python tests/smoke/visual-edit-ui-smoke.py
 ```
 
-`browser.test.js` uses local Chrome by default. Real unpacked-extension launch tests need a Chromium build that still allows command-line extension loading; set `QD_EXTENSION_CHROMIUM` to that binary. Missing that browser skips the corresponding tests. Tests use isolated sessions and do not read daily board data.
+Additional isolated browser smoke tests are in `tests/smoke/`; they do not use daily board data.
 
 Issues and pull requests are welcome. Include browser version, extension version, reproduction steps, expected vs actual results, and screenshots with private content removed. For AI problems, name the provider and the stuck stage. Do not paste cookies, tokens, or private chats.
 

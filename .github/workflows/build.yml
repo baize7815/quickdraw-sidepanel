@@ -22,16 +22,24 @@ jobs:
           echo "filename=quickdraw-sidepanel-v$VERSION.zip" >> "$GITHUB_OUTPUT"
 
       - name: 打包扩展
-        run: |
-          cd quickdraw-sidepanel
-          zip -r "../${{ steps.version.outputs.filename }}" .
+        shell: pwsh
+        run: ./scripts/package.ps1
 
       - name: 创建 GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ steps.version.outputs.version }}" \
-            "${{ steps.version.outputs.filename }}" \
-            --title "Quickdraw ${{ steps.version.outputs.version }}" \
-            --notes-file "releases/${{ steps.version.outputs.version }}.md" \
-            --target "${{ github.sha }}"
+          NOTES_FILE="releases/${{ steps.version.outputs.version }}.md"
+          if [ -f "$NOTES_FILE" ]; then
+            gh release create "${{ steps.version.outputs.version }}" \
+              "dist/${{ steps.version.outputs.filename }}" "dist/SHA256SUMS.txt" \
+              --title "Quickdraw ${{ steps.version.outputs.version }}" \
+              --notes-file "$NOTES_FILE" \
+              --target "${{ github.sha }}" --latest
+          else
+            gh release create "${{ steps.version.outputs.version }}" \
+              "dist/${{ steps.version.outputs.filename }}" "dist/SHA256SUMS.txt" \
+              --title "Quickdraw ${{ steps.version.outputs.version }}" \
+              --generate-notes \
+              --target "${{ github.sha }}" --latest
+          fi

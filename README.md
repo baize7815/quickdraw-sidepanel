@@ -12,7 +12,7 @@ Chrome 116+ · Manifest V3 · 原生 JavaScript · 本地优先 · 无须构建
 
 [![MIT License](https://img.shields.io/badge/License-MIT-4263EB)](LICENSE) · [English](README_EN.md) · [详细中文手册](README.zh-CN.md)
 
-**[⬇ 下载最新版 v3.9.6](https://github.com/baize7815/quickdraw-sidepanel/releases/latest)** · **[▶ B 站 2 分多钟上手视频](https://www.bilibili.com/video/BV1UkYg6FEEG/)** · **[⭐ Star](https://github.com/baize7815/quickdraw-sidepanel)**
+**[⬇ 下载最新版 v3.9.13](https://github.com/baize7815/quickdraw-sidepanel/releases/latest)** · **[▶ B 站 2 分多钟上手视频](https://www.bilibili.com/video/BV1UkYg6FEEG/)** · **[⭐ Star](https://github.com/baize7815/quickdraw-sidepanel)**
 
 [看实际效果](#先看实际效果) · [能做什么](#能做什么) · [三分钟装好](#三分钟装好) · [动手体验](#动手体验) · [作者](#关于作者)
 
@@ -107,9 +107,9 @@ Quickdraw 不打算替代完整的 Photoshop 或 Figma；更适合把“看网�
 
 ## 三分钟装好
 
-**最新版：[v3.9.6](https://github.com/baize7815/quickdraw-sidepanel/releases/tag/v3.9.6)**。这一版新增侧边栏内 AI 局部编辑、多图标记和 @坐标引用，接入 Gemini 网页对话任务，并优化图片回图识别与标签页保留。
+**最新版：[v3.9.13](https://github.com/baize7815/quickdraw-sidepanel/releases/tag/v3.9.13)**。新增 XMind 风格可编辑思维导图与原生可编辑 PPTX 导出，统一对象缩放与图层交互，改进 AI 局部编辑、高清导出，并重构模块目录。
 
-1. 下载 **[Quickdraw v3.9.6 ZIP](https://github.com/baize7815/quickdraw-sidepanel/releases/download/v3.9.6/quickdraw-sidepanel-v3.9.6.zip)**，解压。
+1. 下载 **[Quickdraw v3.9.13 ZIP](https://github.com/baize7815/quickdraw-sidepanel/releases/download/v3.9.13/quickdraw-sidepanel-v3.9.13.zip)**，解压。
 2. 在桌面版 Chrome 打开 `chrome://extensions/`，开启右上角 **开发者模式**。
 3. 点击 **加载已解压的扩展程序**，选择解压目录中**直接包含 `manifest.json` 的文件夹**。
 4. 点击工具栏中的 **Quickdraw 侧边栏画板** 扩展图标，开始画图。
@@ -168,12 +168,9 @@ flowchart LR
 quickdraw-sidepanel/
 ├── quickdraw-sidepanel/      # 可以加载到 Chrome 的扩展目录
 │   ├── manifest.json
-│   ├── sidepanel.html/.css/.js
-│   ├── editing-tools.js     # 绘图、变换及图片编辑
-│   ├── vector-utils.js      # 矢量几何和路径
-│   ├── storage.js           # 工程与历史记录
-│   ├── ai-*-provider.js     # AI 网页接入
-│   └── *-content.js        # 网页内容脚本
+│   ├── sidepanel.html/.css
+│   ├── background.js
+│   └── src/                 # core、canvas、services、ai 模块
 ├── docs/examples/           # 可导入的 .quickdraw 示例
 ├── docs/images/             # 产品截图与说明图
 ├── tests/                   # 逻辑和生命周期回归
@@ -181,7 +178,7 @@ quickdraw-sidepanel/
 └── README.md
 ```
 
-基础测试可用 `node --test tests/core.test.js tests/vector.test.js`，实际浏览器测试见 [开发说明](README.zh-CN.md#开发与测试)。
+基础测试可用 `node --test tests/*.test.js`，实际浏览器测试见 [开发说明](README.zh-CN.md#开发与贡献)。
 
 ## 为什么做它
 

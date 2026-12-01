@@ -12,7 +12,7 @@ $account = Invoke-RestMethod -Uri 'https://api.github.com/user' -Headers $header
 if ($account.login -ne 'baize7815') { throw "Authenticated account is $($account.login), expected baize7815" }
 Write-Output "Authenticated GitHub account: $($account.login)"
 if ($InspectOnly) { exit 0 }
-$version = (Get-Content -LiteralPath (Join-Path $projectRoot 'quickdraw-sidepanel/manifest.json') -Raw | ConvertFrom-Json).version
+$version = (Get-Content -LiteralPath (Join-Path $projectRoot 'quickdraw-sidepanel/manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
 $repo = 'https://api.github.com/repos/baize7815/quickdraw-sidepanel'
 $tag = "v$version"
 $archive = Join-Path $projectRoot "dist/quickdraw-sidepanel-v$version.zip"
@@ -21,7 +21,9 @@ $release = $null
 try { $release = Invoke-RestMethod -Uri "$repo/releases/tags/$tag" -Headers $headers }
 catch { if ([int]$_.Exception.Response.StatusCode -ne 404) { throw } }
 if (-not $release) {
-  $body = @{ tag_name = $tag; name = "Quickdraw $tag"; draft = $true; prerelease = $false; body = (Get-Content -LiteralPath (Join-Path $projectRoot "releases/$tag.md") -Raw) } | ConvertTo-Json
+  $notesFile = Join-Path $projectRoot "releases/$tag.md"
+  $notesBody = if (Test-Path -LiteralPath $notesFile) { Get-Content -LiteralPath $notesFile -Raw -Encoding UTF8 } else { "Quickdraw $tag release package." }
+  $body = @{ tag_name = $tag; name = "Quickdraw $tag"; draft = $true; prerelease = $false; body = $notesBody } | ConvertTo-Json
   $release = Invoke-RestMethod -Method Post -Uri "$repo/releases" -Headers $headers -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
 }
 foreach ($file in @($archive, (Join-Path $projectRoot 'dist/SHA256SUMS.txt'))) {

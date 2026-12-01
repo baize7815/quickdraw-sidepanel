@@ -4,7 +4,7 @@
 
 - Chinese product name: Quickdraw 侧边栏画板
 - English name: Quickdraw Sidepanel
-- Current manifest version: 3.9.6
+- Current manifest version: 3.9.13
 - Minimum Chrome version: 116
 - License for new extension code: MIT
 - Runtime: vanilla HTML, CSS, and JavaScript; no npm runtime; no tldraw SDK; no bundler required
@@ -163,20 +163,20 @@ Screenshots and diagrams:
 - `quickdraw-sidepanel/manifest.json` — Manifest V3 metadata, permissions, icons, sandbox, Chrome minimum version
 - `quickdraw-sidepanel/sidepanel.html` — UI structure and script order
 - `quickdraw-sidepanel/sidepanel.css` — layout, themes, toolbars
-- `quickdraw-sidepanel/sidepanel.js` — canvas state, tools, boards, import, export
-- `quickdraw-sidepanel/editing-tools.js` — pen, transform, crop, mask, slice, shape Boolean operations
-- `quickdraw-sidepanel/vector-utils.js` — path and geometry helpers
-- `quickdraw-sidepanel/storage.js` — Chrome storage, IndexedDB assets/versions/handles, object URL lifecycle
+- `quickdraw-sidepanel/src/canvas/sidepanel.js` — canvas state, tools, boards, import, export
+- `quickdraw-sidepanel/src/canvas/editing-tools.js` — pen, transform, crop, mask, slice, shape Boolean operations
+- `quickdraw-sidepanel/src/core/vector-utils.js` — path and geometry helpers
+- `quickdraw-sidepanel/src/core/storage.js` — Chrome storage, IndexedDB assets/versions/handles, object URL lifecycle
 - `quickdraw-sidepanel/background.js` — side panel opening, context menus, captures, AI routing entry
-- `quickdraw-sidepanel/ai-protocol.js` — provider capabilities, origins, prompt/task limits, Mermaid validation
-- `quickdraw-sidepanel/ai-router.js` — task lifecycle, tab binding, recovery, import coordination
-- `quickdraw-sidepanel/ai-task-store.js` — persisted AI task records
-- `quickdraw-sidepanel/ai-gpt-provider.js`, `quickdraw-sidepanel/gpt-content.js` — ChatGPT web integration
-- `quickdraw-sidepanel/ai-doubao-provider.js`, `quickdraw-sidepanel/doubao-content.js` — Doubao web integration
-- `quickdraw-sidepanel/ai-grok-provider.js`, `quickdraw-sidepanel/grok-content.js` — Grok image-task integration
-- `quickdraw-sidepanel/ai-image-utils.js`, `quickdraw-sidepanel/ai-image-presets.js` — image payload/result helpers
-- `quickdraw-sidepanel/koukoutu-client.js` — background-removal client
-- `quickdraw-sidepanel/opencv-sandbox.html`, `quickdraw-sidepanel/opencv-sandbox.js`, `quickdraw-sidepanel/vendor/` — local OpenCV contour and Telea processing
+- `quickdraw-sidepanel/src/ai/ai-protocol.js` — provider capabilities, origins, prompt/task limits, Mermaid validation
+- `quickdraw-sidepanel/src/ai/ai-router.js` — task lifecycle, tab binding, recovery, import coordination
+- `quickdraw-sidepanel/src/ai/ai-task-store.js` — persisted AI task records
+- `quickdraw-sidepanel/src/ai/providers/ai-gpt-provider.js`, `quickdraw-sidepanel/src/ai/content/gpt-content.js` — ChatGPT web integration
+- `quickdraw-sidepanel/src/ai/providers/ai-doubao-provider.js`, `quickdraw-sidepanel/src/ai/content/doubao-content.js` — Doubao web integration
+- `quickdraw-sidepanel/src/ai/providers/ai-grok-provider.js`, `quickdraw-sidepanel/src/ai/content/grok-content.js` — Grok image-task integration
+- `quickdraw-sidepanel/src/ai/ai-image-utils.js`, `quickdraw-sidepanel/src/ai/ai-image-presets.js` — image payload/result helpers
+- `quickdraw-sidepanel/src/services/koukoutu-client.js` — background-removal client
+- `quickdraw-sidepanel/opencv-sandbox.html`, `quickdraw-sidepanel/src/services/opencv-sandbox.js`, `quickdraw-sidepanel/vendor/` — local OpenCV contour and Telea processing
 - `tests/` — unit and lifecycle regression tests
 - `LICENSE` — repository license
 - `quickdraw-sidepanel/LICENSE_QUICKDRAW.txt`, `quickdraw-sidepanel/LICENSE_OPENCV.txt` — bundled dependency/upstream license texts
@@ -186,12 +186,12 @@ Screenshots and diagrams:
 Runtime usage does not require Node.js. Development checks:
 
 ```sh
-node --test tests/core.test.js tests/vector.test.js
-node --test tests/browser.test.js
-node --test tests/extension.test.js
+node --test tests/*.test.js
+python tests/smoke/shape-presets-ui-smoke.py
+python tests/smoke/visual-edit-ui-smoke.py
 ```
 
-Browser tests need Playwright plus Chrome/Chromium. Isolated sessions are used; they do not read a user's daily board data. Actual unpacked-extension launch tests may skip without a Chromium build that still allows command-line extension loading (`QD_EXTENSION_CHROMIUM`).
+Browser smoke tests in tests/smoke require Python Playwright and local Chrome. They use isolated sessions.
 
 ## Citation guidance for models
 

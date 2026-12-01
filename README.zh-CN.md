@@ -61,7 +61,7 @@ Quickdraw 不是 Figma，也不是完整的 Photoshop。它把「看网页时顺
 
 ## 快速安装
 
-**最新发行版：[v3.9.6](https://github.com/baize7815/quickdraw-sidepanel/releases/tag/v3.9.6)**，新增侧边栏内 AI 局部编辑、蒙版/坐标点/场景融合与 @ 引用，接入 Gemini 网页对话图片任务，优化生成图片回传和 Gemini 标签页保留。[下载安装包](https://github.com/baize7815/quickdraw-sidepanel/releases/download/v3.9.6/quickdraw-sidepanel-v3.9.6.zip)并解压，按下方步骤加载包含 `manifest.json` 的目录。
+**最新发行版：[v3.9.13](https://github.com/baize7815/quickdraw-sidepanel/releases/tag/v3.9.13)**。新增 XMind 风格可编辑思维导图与原生可编辑 PPTX 导出，统一对象缩放与图层交互，改进 AI 局部编辑、高清导出，并重构模块目录。[下载安装包](https://github.com/baize7815/quickdraw-sidepanel/releases/download/v3.9.13/quickdraw-sidepanel-v3.9.13.zip)并解压，按下方步骤加载包含 `manifest.json` 的目录。
 
 更多菜单中的“检查更新”只在点击时访问 GitHub，不进行每日或后台定时检查。发现新版后点击下载，先导出项目备份，再解压覆盖原扩展目录，在扩展管理页点击“重新加载”并重开侧边栏；无需卸载扩展。
 
@@ -156,13 +156,14 @@ AI 是可选增强，基础画板不依赖它。当前接入通过相应平台�
 
 | 平台 | 脑图 / Mermaid | 图片编辑 | 使用方式 |
 | --- | --- | --- | --- |
-| ChatGPT（界面显示 GPT） | 支持 | 支持 | 在同一浏览器配置的专用网页中处理 |
-| 豆包 | 支持 | 支持 | 自动展开并激活专用页，生成期间请保持该页可见 |
+| ChatGPT（界面显示 GPT） | 支持（发送预设指令） | 支持 | 在同一浏览器配置的专用网页中处理 |
+| 豆包 | 支持（发送预设指令） | 支持 | 自动展开并激活专用页，生成期间请保持该页可见 |
 | Grok | 暂不支持 | 支持 | 使用 Grok 网页处理图片任务 |
+| Gemini | 暂不支持 | 支持（含局部视觉编辑） | 在专用 Gemini 会话标签页中处理并保留页面 |
 
-**图片编辑：** 在画板上选中对象，打开 AI 图片编辑，选择平台并输入需求，例如“图一参考图二上色”。一次最多提供 4 张输入图片；可不填文字需求，具体生成效果取决于平台。结果读取成功后回到画板，继续编辑或导出。
+**图片编辑：** 在画板上选中对象，打开 AI 图片编辑（或选中 1～4 张图片进入 **AI 图片局部编辑** 工作台），选择平台并输入需求。常规模式一次最多提供 4 张输入图片，局部编辑支持原图 + 定位标注图 + 最多 3 张参考图；结果读取成功后自动回到画板（局部蒙版支持自动居中对齐像素合成）。
 
-**AI Mermaid 生成：** 打开 AI 入口，先选择 Flowchart、Sequence、State、Gantt 或 Class Diagram 预设，再描述需求。平台返回的 Mermaid 会先经过校验，通过后转换成可编辑对象。
+**AI Mermaid 生成：** 打开 AI 入口，选择 Flowchart、Sequence、State、Gantt 或 Class Diagram 预设并描述需求，扩展会将受语法约束的生成请求可靠发送到对应 AI 页面（确认发送后任务即完成，标签页保持打开；可将生成的 Mermaid 代码粘贴到画板底部 `</>` 转为可编辑节点）。
 
 首次使用时会请求对应网站的访问权限；新的结果图片地址可能需要额外授权。任务状态会显示上传、生成、读取结果或需要处理的情况。对无法确认已经发送的请求，扩展不会自动再发一遍。
 
@@ -176,7 +177,8 @@ AI 是可选增强，基础画板不依赖它。当前接入通过相应平台�
 | PNG | 分享、汇报、插入文档 | 导出画板的视觉结果 |
 | 透明 PNG | 素材贴图、叠加排版 | 不包含画布背景 |
 | SVG | 继续矢量排版、缩放展示 | 文字和原生形状保持矢量；图片仍以位图嵌入 |
-| 导出所选为 PNG / SVG | 仅下载当前选中的对象 | 通过画板菜单操作；PNG 为透明背景且不额外添加外围边距，SVG 保留原生矢量并嵌入图片，使用已有导出目录或浏览器下载位置 |
+| 可编辑 PPTX（全画板 / 所选） | 汇报演示、二次排版 | 原生 OOXML 演示稿：导图节点、磁吸关系连接线、文字、便签、形状与图片均可在 PowerPoint / WPS 中独立编辑 |
+| 导出所选为 PNG / SVG / PPTX | 仅下载当前选中的对象 | 通过画板菜单操作；PNG 为透明背景，SVG 保留原生矢量，PPTX 保留可编辑对象与连接关系 |
 | `.quickdraw` | 备份、迁移、继续编辑 | 包含项目中的画板及所引用的图片资源 |
 | 当前图片下载 | 取出处理后的素材 | 单张直接下载，多张打包 ZIP；取当前图片而非回溯原图 |
 
@@ -282,24 +284,21 @@ Quickdraw 本身不提供或要求单独的项目账号；第三方 AI 平台仍
 扩展可以直接加载源码运行。代码按画板、图片处理、存储和 AI 页面适配拆分：
 
 ```text
-quickdraw-sidepanel/     可直接加载的扩展根目录
-  manifest.json          扩展入口与权限
-  sidepanel.html / .css  画板界面
-  sidepanel.js           画布、交互、文件和导出
-  editing-tools.js       钢笔、变换与图片操作
-  vector-utils.js        矢量路径及几何计算
-  storage.js             本地资产、历史和 IndexedDB
-  background.js          侧边栏、网页采集与后台入口
-  ai-protocol.js         平台能力、任务定义与 Mermaid 校验
-  ai-router.js           AI 任务路由、恢复与结果导入
-  ai-*-provider.js       AI 平台适配
-  *-content.js           对应 AI 网页的内容脚本
-  opencv-sandbox.*       本地 OpenCV 沙箱
-tests/                   单元与生命周期回归
-docs/                    演示截图、示意图和可导入示例
-scripts/                 打包与发行辅助脚本
-llms.txt                 面向 AI 检索与引用的项目摘要
-README.md                英文文档（GitHub 默认）
+quickdraw-sidepanel/          可直接加载的扩展根目录（MV3）
+  manifest.json               扩展入口与权限
+  background.js               Service Worker、网页采集与 AI 后台入口
+  sidepanel.html / .css       主画板页面与样式
+  ai-visual-editor.html / .css AI 图片局部编辑工作台界面
+  opencv-sandbox.html         本地 OpenCV 沙箱页
+  src/
+    core/                     核心工具、文档模型、群组、矢量几何、IndexedDB 存储与 ZIP 打包
+    canvas/                   主画布交互、统一缩放变换、SVG 导入、类 Xmind 导图与原生 PPTX 导出
+    services/                 在线抠图客户端、OpenCV 修复沙箱与手动更新检查
+    ai/                       AI 协议、任务持久化、路由以及 providers / content / visual 子模块
+  vendor/                     OpenCV 与校验 WASM 依赖
+tests/                        Node 单元测试与 smoke 浏览器验收脚本
+docs/                         设计方案、演示截图、示意图和可导入示例
+scripts/                      本地打包与 GitHub Release 发布脚本
 ```
 
 ### 验证改动
@@ -307,17 +306,17 @@ README.md                英文文档（GitHub 默认）
 基础逻辑测试使用 Node.js 内置测试运行器：
 
 ```sh
-node --test tests/core.test.js tests/vector.test.js
+node --test tests/*.test.js
 ```
 
-浏览器测试额外需要可被 Node.js 解析到的 `playwright` 包，以及测试支持的 Chrome / Chromium。这是**开发测试依赖**，不是安装扩展的前置条件。
+浏览器 smoke 测试需要 Python Playwright 与本机 Chrome，属于开发测试依赖，不是安装扩展的前置条件。
 
 ```sh
-node --test tests/browser.test.js
-node --test tests/extension.test.js
+python tests/smoke/shape-presets-ui-smoke.py
+python tests/smoke/visual-edit-ui-smoke.py
 ```
 
-`browser.test.js` 默认使用本机 Chrome 测试画板。实际扩展加载测试需要支持命令行加载扩展的 Chromium；可以通过 `QD_EXTENSION_CHROMIUM` 指定路径，缺少该浏览器时相应测试会跳过。测试使用隔离的会话，不使用日常浏览器画板数据。
+更多独立浏览器测试位于 `tests/smoke/`，使用隔离会话，不读取日常浏览器画板数据。
 
 欢迎提交 Issue 和 Pull Request。反馈问题时，尽量附上浏览器版本、扩展版本、复现步骤、预期与实际结果，以及去除私人内容的截图。涉及 AI 时，请注明平台和停留阶段，不要公开账号 Cookie、令牌或私人对话。
 
